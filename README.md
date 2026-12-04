@@ -12,6 +12,8 @@ https://github.com/user-attachments/assets/ecb34f04-d7c9-4618-aa5d-2d075a3f07f9
 >
 > **Watch:** [full 3-hour workshop](https://youtu.be/cXdP29a-SEQ) · [Gazebo flight demo](https://www.youtube.com/shorts/dWgP3Q3_Stk) · [teleoperation short](https://www.youtube.com/shorts/EipbcWtBeSk) · [Instagram reel](https://www.instagram.com/reel/Dbqm7jZCPIS/)
 >
+> **Slides:** [workshop slides (PDF)](https://drive.google.com/file/d/1e1eu7G6_X5i9RjZYNYqxEeGkq9cNm_UU/view)
+>
 > **LinkedIn:** [PX4 + ROS 2 setup](https://www.linkedin.com/feed/update/urn:li:activity:7396407883480928256/) · [teleoperation demo](https://www.linkedin.com/feed/update/urn:li:activity:7398578617515085827/) · [workshop recap](https://www.linkedin.com/feed/update/urn:li:activity:7399303422908485632/) · [path visualisation](https://www.linkedin.com/feed/update/urn:li:activity:7400578883378593793/) · [polygon trajectory](https://www.linkedin.com/feed/update/urn:li:activity:7401889336608276480/)
 >
 > **Follow-up work (videos):** [flight path in RViz](https://www.youtube.com/shorts/mf_U-tf995g) · [path visualisation, MechaMind Labs](https://www.youtube.com/shorts/apku9vcLpuk) · [polygon trajectory drawer](https://www.youtube.com/shorts/DnJsojozLOM)
@@ -172,9 +174,11 @@ pip install --user -U empy==3.3.4 pyros-genmsg setuptools
 
 ### 2️⃣ Install PX4 Autopilot (Simulation)
 
+> **PX4 version:** the workshop was recorded on PX4 `main` from November 2025 (the v1.17 development line). Newer PX4 releases change some uORB messages, so use the **v1.17.0** release for PX4 and `px4_msgs` together. If you already cloned `main`, run `git checkout v1.17.0 && git submodule update --init --recursive` inside `PX4-Autopilot`. The `px4_msgs` submodule in this repo is the October 2025 snapshot used in the workshop; if you get message errors with v1.17.0, run `git checkout v1.17.0` inside it as well.
+
 ```bash
 cd
-git clone https://github.com/PX4/PX4-Autopilot.git --recursive
+git clone https://github.com/PX4/PX4-Autopilot.git --recursive -b v1.17.0
 bash ./PX4-Autopilot/Tools/setup/ubuntu.sh
 cd PX4-Autopilot/
 make px4_sitl
@@ -246,7 +250,7 @@ cd px4_ros2_ws/src
 Clone PX4 ROS 2 packages:
 
 ```bash
-git clone https://github.com/PX4/px4_msgs.git
+git clone https://github.com/PX4/px4_msgs.git -b v1.17.0
 git clone https://github.com/PX4/px4_ros_com.git
 ```
 
